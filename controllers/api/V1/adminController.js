@@ -1,4 +1,5 @@
  import {Db} from 'mongodb'
+ import bcrypt from 'bcrypt'
  import adminUser from '../../../model/api/V1/adminModel.js';
  
  
@@ -19,15 +20,18 @@ export const create  = async (req, res, next) => {
     // create a new admin user
   try{
     let admin = new adminUser()
+
     admin.username = req.body.username
-    admin.password = req.body.password
+    admin.password = await bcrypt.hash(req.body.password, 10)
+
     await admin.save()
 
+    return res.status(201).send('Admin user created')
   }
    catch (error) {
-    console.error('Error creating admin user:', error);
+   next(error)
   }
-
+  
     res.send('create admin user')
 }
 
