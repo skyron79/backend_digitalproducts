@@ -14,7 +14,7 @@ mongoose.connect(process.env.MONGODB)
 })
 .catch((err) => {
   console.error('Error connecting to MongoDB:', err);
-});
+}); 
 
 const app = express();
 

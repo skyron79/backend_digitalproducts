@@ -21,16 +21,28 @@ export const  getByUsername = async (req, res, next) => {
     try{
 
     const admin = await adminUser.findOne({username: req.params.username})
+    const passwordMatch = await bcrypt.compare(req.body.password, admin.password)
 
-    const result = {
+    if(!admin){
+
+        return res.status(404).json({ message: 'Admin user not found' });
+    } else if (!passwordMatch) {
+
+        return res.status(401).json({ message: 'Invalid password' });
+    }else{
+
+        const result = {
         status: 'success',
         message: 'admin user retrieved successfully',
         data: admin }
 
         res.json(result);
+    }
 
-    }catch(err){
-        console.log(err)
+    }
+
+    catch(err){
+        next(err)
     }
 }
 
@@ -55,8 +67,18 @@ export const create  = async (req, res, next) => {
     res.send('create admin user')
 }
 
-export const remove = (req, res, next) => {
-    res.send('delete user')
+export const remove = async (req, res, next) => {
+    try {
+        // Remove an admin user
+        const admin = await adminUser.findOneAndDelete({username: req.params.username});
+        
+        if (!admin) {
+            return res.status(404).json({ message: 'Admin user not found' });
+        }
+        res.json({ message: 'Admin user deleted successfully' });
+    } catch (error) {
+        next(error);
+    }
 }
 
 

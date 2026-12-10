@@ -7,7 +7,7 @@ const router = express.Router()
 router.get('/', list)
 router.get('/:username', getByUsername)
 router.post('/', create)
-router.delete('/:id', remove)
+router.delete('/:username', remove)
 
 
     
