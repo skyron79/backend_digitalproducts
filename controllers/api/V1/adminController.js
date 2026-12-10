@@ -15,10 +15,30 @@
     res.json(result);
 }
 
+// get a single admin user username
+export const  getByUsername = async (req, res, next) => {
+
+    try{
+
+    const admin = await adminUser.findOne({username: req.params.username})
+
+    const result = {
+        status: 'success',
+        message: 'admin user retrieved successfully',
+        data: admin }
+
+        res.json(result);
+
+    }catch(err){
+        console.log(err)
+    }
+}
+
 export const create  = async (req, res, next) => {
 
     // create a new admin user
   try{
+    
     let admin = new adminUser()
 
     admin.username = req.body.username
@@ -31,7 +51,7 @@ export const create  = async (req, res, next) => {
    catch (error) {
    next(error)
   }
-  
+
     res.send('create admin user')
 }
 
