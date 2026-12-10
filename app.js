@@ -1,7 +1,7 @@
 import express from 'express';
 import log from './middlewares/logger.js';
 import messagesRoutes from './routes/api/V1/messages.js';
-import usersRoutes from './routes/api/V1/users.js';
+import adminRoutes from './routes/api/V1/admin.js';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 dotenv.config();
@@ -21,7 +21,7 @@ const app = express();
 app.use(log);
 app.use(express.json());
 app.use('/api/v1/messages', messagesRoutes);
-app.use('/api/v1/users', usersRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 
 export default app;

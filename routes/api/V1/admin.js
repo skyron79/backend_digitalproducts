@@ -1,9 +1,9 @@
 import express from 'express'
-import { list as listUsers } from '../../../controllers/api/V1/userController.js'
+import { list as adminList } from '../../../controllers/api/V1/adminController.js'
 
 const router = express.Router()
 
 /* GET users listing. */
-router.get('/', listUsers)
+router.get('/', adminList)
 
 export default router
