@@ -1,5 +1,5 @@
  import {Db} from 'mongodb'
- import adminUser from '../../../models/adminModel.js';
+ import adminUser from '../../../model/api/V1/adminModel.js';
  
  
  export const  list = async (req, res, next) => {
@@ -22,7 +22,7 @@ export const create  = async (req, res, next) => {
     admin.username = req.body.username
     admin.password = req.body.password
     await admin.save()
-    
+
   }
    catch (error) {
     console.error('Error creating admin user:', error);
