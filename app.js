@@ -4,6 +4,7 @@ import messagesRoutes from './routes/api/V1/messages.js';
 import adminRoutes from './routes/api/V1/admin.js';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import cors from 'cors';
 dotenv.config();
 
 // connect to MongoDB
@@ -17,6 +18,12 @@ mongoose.connect(process.env.MONGODB)
 }); 
 
 const app = express();
+// set up cors middleware
+app.use(cors({
+  origin: '*', // Allow requests from any origin
+  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow specific HTTP methods
+  allowedHeaders: ['Content-Type', 'Authorization'], // Allow specific headers
+}));
 
 app.use(log);
 app.use(express.json());
