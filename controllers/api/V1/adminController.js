@@ -56,9 +56,17 @@ export const create  = async (req, res, next) => {
     admin.username = req.body.username
     admin.password = await bcrypt.hash(req.body.password, 10)
 
-    await admin.save()
 
-    return res.status(201).send('Admin user created')
+    // check if the username already exists
+    const existingAdmin = await adminUser.findOne({ username: admin.username });
+    if (existingAdmin) {
+        return res.status(400).json({ message: 'User already exists' });
+    } else {
+    // If the username doesn't exist, create the new admin user 
+
+        await admin.save()
+        return res.status(201).send('Admin user created')
+    }
   }
    catch (error) {
    next(error)
