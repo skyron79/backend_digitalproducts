@@ -5,7 +5,7 @@ const router = express.Router()
 
 /* GET users listing. */
 router.get('/', list)
-router.get('/:username', getByUsername)
+router.post('/:username', getByUsername)
 router.post('/', create)
 router.delete('/:username', remove)
 
