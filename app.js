@@ -18,18 +18,7 @@ mongoose.connect(process.env.MONGODB)
   console.error('Error connecting to MongoDB:', err);
 }); 
 
-// set up a session middleware
-app.use(session({
-  secret: process.env.SESSION_SECRET,
-  resave: false,
-  saveUninitialized: true,
-  cookie: { 
-    secure: true,
-    secure: true,
-    sameSite: 'none'
 
-   } // set to true if using HTTPS
-}));
 
 const app = express();
 // set up cors middleware
@@ -37,6 +26,19 @@ app.use(cors({
   origin: '*', // Allow requests from any origin
   methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow specific HTTP methods
   allowedHeaders: ['Content-Type', 'Authorization'], // Allow specific headers
+}));
+
+// set up a session middleware
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: true,
+  cookie: {  
+    secure: true,
+    secure: true,
+    sameSite: 'none'
+
+   } // set to true if using HTTPS
 }));
 
 app.use(log);
