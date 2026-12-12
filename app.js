@@ -33,7 +33,7 @@ app.use(cors({
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
-  saveUninitialized: true,
+  saveUninitialized: false,
 
   store: MongoStore.create({
     client: mongoose.connection.getClient(),
