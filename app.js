@@ -15,13 +15,17 @@ mongoose.connect(process.env.MONGODB)
 .then(()=> {
   console.log('Connected to MongoDB');
 })
-.catch((err) => {
+.catch((err) => { 
   console.error('Error connecting to MongoDB:', err);
 }); 
 
 
 
 const app = express();
+
+// Tell Express it is behind Render's proxy
+app.set('trust proxy', 1)
+
 // set up cors middleware
 app.use(cors({
   origin: '*', // Allow requests from any origin
@@ -52,6 +56,7 @@ app.use(log);
 app.use(express.json());
 app.use('/api/v1/messages', messagesRoutes);
 app.use('/api/v1/admin', adminRoutes);
+
 
 
 export default app;

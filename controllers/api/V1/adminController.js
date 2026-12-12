@@ -19,7 +19,7 @@
 export const  getByUsername = async (req, res, next) => {
 
   try {
-    const { password, rememberMe } = req.body
+    const {password, rememberMe } = req.body
 
     // Validate the input before using it
     if (typeof password !== 'string' || !password) {
@@ -113,7 +113,18 @@ export const create  = async (req, res, next) => {
 
     res.send('create admin user')
 }
-
+export const destroySession = (req, res, next) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return next(err)
+      }
+      return res.status(200).json({
+        status: 'success',
+        message: 'logged out successfully',
+      })
+    })
+  }
+  
 export const remove = async (req, res, next) => {
     try {
         // Remove an admin user
