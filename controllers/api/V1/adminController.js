@@ -57,7 +57,9 @@ export const  getByUsername = async (req, res, next) => {
 
       if (rememberMe === true) {
         req.session.cookie.maxAge = 7 * 24 * 60 * 60 * 1000
-      }
+      } else {
+        req.session.cookie.maxAge = 30 * 60 * 1000 // 30 minutes
+        }
 
       // Save before responding so the session is ready for the next request
       req.session.save((saveError) => {
