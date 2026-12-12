@@ -73,3 +73,6 @@ Thumbs.db
 
 # Ignore Docker data.
 /data
+
+#ignore postman 
+.postman
