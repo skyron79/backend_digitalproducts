@@ -4,6 +4,7 @@ import log from './middlewares/logger.js';
 import messagesRoutes from './routes/api/V1/messages.js';
 import adminRoutes from './routes/api/V1/admin.js';
 import mongoose from 'mongoose';
+import MongoStore from 'connect-mongo';
 import dotenv from 'dotenv';
 import cors from 'cors';
 dotenv.config();
@@ -33,6 +34,12 @@ app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: true,
+
+  store: MongoStore.create({
+    client: mongoose.connection.getClient(),
+    collectionName: 'sessions',
+  }),
+
   cookie: {  
     secure: true,
     secure: true,
