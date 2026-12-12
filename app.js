@@ -1,4 +1,5 @@
 import express from 'express';
+import session from 'express-session';
 import log from './middlewares/logger.js';
 import messagesRoutes from './routes/api/V1/messages.js';
 import adminRoutes from './routes/api/V1/admin.js';
@@ -16,6 +17,19 @@ mongoose.connect(process.env.MONGODB)
 .catch((err) => {
   console.error('Error connecting to MongoDB:', err);
 }); 
+
+// set up a session middleware
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: true,
+  cookie: { 
+    secure: true,
+    secure: true,
+    sameSite: 'none'
+
+   } // set to true if using HTTPS
+}));
 
 const app = express();
 // set up cors middleware

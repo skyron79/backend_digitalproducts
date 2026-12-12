@@ -18,33 +18,70 @@
 // get a single admin user username
 export const  getByUsername = async (req, res, next) => {
 
-    try{
+  try {
+    const { password, rememberMe } = req.body
 
-    const admin = await adminUser.findOne({username: req.params.username})
-    const passwordMatch = await bcrypt.compare(req.body.password, admin.password)
-
-    if(!admin){
-
-        return res.status(404).json({ message: 'Admin user not found' });
-    } else if (!passwordMatch) {
-
-        return res.status(401).json({ message: 'Invalid password' });
-    }else{
-
-        const result = {
-        status: 'success',
-        message: 'admin user retrieved successfully',
-        data: admin }
-
-        res.json(result);
+    // Validate the input before using it
+    if (typeof password !== 'string' || !password) {
+      return res.status(400).json({
+        message: 'A password is required',
+      })
     }
 
+    const admin = await adminUser.findOne({
+      username: req.params.username,
+    })
+
+    // Check that the admin exists before reading admin.password
+    if (!admin) {
+      return res.status(401).json({
+        message: 'this Admin does not exist',
+      })
     }
 
-    catch(err){
-        next(err)
+    const passwordMatch = await bcrypt.compare(password, admin.password)
+
+    if (!passwordMatch) {
+      return res.status(401).json({
+        message: 'Invalid password',
+      })
     }
+
+    // Create a fresh session after the password is verified
+    req.session.regenerate((err) => {
+      if (err) {
+        return next(err)
+      }
+
+      req.session.adminId = admin._id.toString()
+
+      if (rememberMe === true) {
+        req.session.cookie.maxAge = 7 * 24 * 60 * 60 * 1000
+      }
+
+      // Save before responding so the session is ready for the next request
+      req.session.save((saveError) => {
+        if (saveError) {
+          return next(saveError)
+        }
+        return res.status(200).json({
+          status: 'success',
+          message: 'Login successful',
+          data: {
+            id: admin._id,
+            username: admin.username,
+          },
+        })
+      })
+    })
+  } catch (err) {
+    next(err)
+  }
+
+
 }
+
+ 
 
 export const create  = async (req, res, next) => {
 
