@@ -55,21 +55,24 @@ export const update  =   async (req, res, next) => {
     res.json(result)
 }
 
-// delete a message : optional
+// admins can delete messages
 export const remove = async (req, res, next) => {
 
-    res.send('delete messages')
+try {
+    const message = await Message.findByIdAndDelete(req.params.id)
 
-    const messageId = req.params.id
-    const deleteedMesage = await Message.findByIdAndDelete(messageId)
-
-    const result = {
-        status: 'success',
-        message: 'message deleted successfully',
-        data: deleteedMesage
+    if (!message) {
+      return res.status(404).json({
+        message: 'Bericht niet gevonden',
+      })
     }
 
-    res.json(result)
+    return res.status(200).json({
+      message: 'Bericht succesvol verwijderd',
+    })
+  } catch (error) {
+    next(error)
+  }
 
 }
 
