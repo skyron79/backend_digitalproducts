@@ -122,6 +122,17 @@ export const create  = async (req, res, next) => {
 
     res.send('create admin user')
 }
+
+export const getSession = (req, res, next) => {
+  try {
+   return res.status(200).json({
+        loggedIn: true,
+        adminId: req.session.adminId,
+      })
+    } catch (error) {
+      next(error)
+    }
+}
 export const destroySession = (req, res, next) => {
     req.session.destroy((err) => {
       if (err) {
