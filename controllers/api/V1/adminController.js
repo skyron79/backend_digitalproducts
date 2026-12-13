@@ -102,7 +102,7 @@ export const create  = async (req, res, next) => {
     let admin = new adminUser()
 
     admin.username = req.body.username
-    admin.password = await bcrypt.hash(req.body.password, 10)
+    admin.password = await bcrypt.hash(req.body.password, 10)    
 
 
     // check if the username already exists
@@ -150,7 +150,7 @@ export const remove = async (req, res, next) => {
               message: 'You cannot delete your own account' 
             });
         }
-        
+
         await adminUser.deleteOne({ _id: admin._id });
         res.status(200).json({ message: 'Admin user deleted successfully' });
 

@@ -24,6 +24,7 @@ export const create  =  async (req, res, next) => {
     message.text = req.body.text
     message.username = req.body.username
     message.createdAt = new Date()
+    message.status = req.body.status || 'pending'
     await message.save()
 
     const result = {
