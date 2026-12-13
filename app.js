@@ -46,10 +46,9 @@ app.use(session({
   }),
 
   cookie: {  
+    httpOnly: true,
     secure: true,
-    secure: true,
-    sameSite: 'none'
-
+    sameSite: 'none',
    } // set to true if using HTTPS
 }));
 
