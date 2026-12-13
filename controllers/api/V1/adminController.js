@@ -4,15 +4,24 @@
  
  
  export const  list = async (req, res, next) => {
-    // get all admin users
-    const adminUsers = await adminUser.find();
+  try {
+     // get all admin users
+    const adminUsers = await adminUser.find({
+      _id: { $ne: req.session.adminId }
+    }).select('-password') // Exclude the password field from the result
     const result = {
         status: 'success',
         message: 'admin users retrieved successfully',
         data: adminUsers
     }   
 
-    res.json(result);
+     res.json(result);
+
+  }catch (error) {
+    next(error)
+  }
+   
+     
 }
 
 // get a single admin user username
@@ -128,12 +137,23 @@ export const destroySession = (req, res, next) => {
 export const remove = async (req, res, next) => {
     try {
         // Remove an admin user
-        const admin = await adminUser.findOneAndDelete({username: req.params.username});
-        
+        const admin = await adminUser.findOneAndDelete({
+          username: req.params.username
+        });
         if (!admin) {
-            return res.status(404).json({ message: 'Admin user not found' });
+            return res.status(404).json({ 
+              message: 'Admin user not found' 
+            });
         }
-        res.json({ message: 'Admin user deleted successfully' });
+        if(admin._id.toString() === req.session.adminId) {
+            return res.status(400).json({ 
+              message: 'You cannot delete your own account' 
+            });
+        }
+        
+        await adminUser.deleteOne({ _id: admin._id });
+        res.status(200).json({ message: 'Admin user deleted successfully' });
+
     } catch (error) {
         next(error);
     }
