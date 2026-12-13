@@ -28,7 +28,7 @@ app.set('trust proxy', 1)
 
 // set up cors middleware
 app.use(cors({
-  origin: '*', // Allow requests from any origin
+  origin: 'http://localhost:5173', 
   methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow specific HTTP methods
   allowedHeaders: ['Content-Type', 'Authorization'], // Allow specific headers
 }));
