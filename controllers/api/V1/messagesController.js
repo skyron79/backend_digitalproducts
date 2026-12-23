@@ -26,7 +26,7 @@ export const  list = async (req, res, next) => {
  try{
 
   const excludeIds= (req.query.exlude || '')
-  .splt(',')
+  .split(',')
   .filter(Boolean)
   .filter((id) => mongoose.Types.ObjectId.isValid(id))
   .map((id) => mongoose.Types.ObjectId(id))
