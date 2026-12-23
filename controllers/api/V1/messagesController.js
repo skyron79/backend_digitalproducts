@@ -3,16 +3,32 @@ import Message from '../../../model/api/V1/messageModel.js'
 
  // get all messages
  export const  list =   async (req, res, next) => {
-    const messages = await Message.find()
+ try{
 
-    const result = {
-        status: 'success',
-        message: 'messages retrieved successfully',
-        data: messages
+  const excludeIds= (req.query.exlude || '')
+  .splt(',')
+  .filter(Boolean)
+  .filter((id) => mongoose.Types.ObjectId.isValid(id))
+  .map((id) => mongoose.Types.ObjectId(id))
+
+  const messages = await Message.aggregate([
+    {
+      $match: {
+        status: 'approved',
+        _id: { $nin: excludeIds }
+      }
+    },
+
+    {
+     $sample: { size: 50 }
     }
+  
+  ])
 
-    res.json(result);
-   
+     res.status(200).json(messages);
+    } catch (error) {
+        next(error)
+    }
 }
 
 // create a new message
