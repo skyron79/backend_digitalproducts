@@ -1,8 +1,28 @@
 import {Db} from 'mongodb'
 import Message from '../../../model/api/V1/messageModel.js' 
 
- // get all messages
- export const  list =   async (req, res, next) => {
+// get all messages
+export const  list = async (req, res, next) => {
+
+  try {
+  const messages = await Message.find({}).sort({ createdAt: -1 })
+
+  const result = {
+      status: 'success',
+      message: 'messages retrieved successfully',
+      data: messages
+  }
+
+  res.json(result);
+
+} catch (error) {
+    next(error)
+}
+
+}
+
+ // get all accepted messages
+ export const  userlist =   async (req, res, next) => {
  try{
 
   const excludeIds= (req.query.exlude || '')
