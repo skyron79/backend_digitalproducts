@@ -20,7 +20,7 @@ import Message from '../../../model/api/V1/messageModel.js'
     },
 
     {
-     $sample: { size: 50 }
+     $sample: { size: 30 }
     }
   
   ])
