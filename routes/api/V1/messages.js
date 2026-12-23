@@ -7,7 +7,7 @@ const router = express.Router()
 
 /* GET home page. */
 router.get('/', userlist)
-router.get('/', authenticate, list)
+router.get('/admin', authenticate, list)
 router.post('/', create)
 router.delete('/:id', authenticate, remove)
 router.put('/:id', authenticate, update)
