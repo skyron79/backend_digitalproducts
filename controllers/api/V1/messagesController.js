@@ -1,4 +1,4 @@
-import {Db} from 'mongodb'
+import mongoose from 'mongoose'
 import Message from '../../../model/api/V1/messageModel.js' 
 
 // get all messages
@@ -25,11 +25,11 @@ export const  list = async (req, res, next) => {
  export const  userlist =   async (req, res, next) => {
  try{
 
-  const excludeIds= (req.query.exlude || '')
+  const excludeIds = (req.query.exclude || req.query.exlude || '')
   .split(',')
   .filter(Boolean)
   .filter((id) => mongoose.Types.ObjectId.isValid(id))
-  .map((id) => mongoose.Types.ObjectId(id))
+  .map((id) => new mongoose.Types.ObjectId(id))
 
   const messages = await Message.aggregate([
     {
@@ -40,7 +40,7 @@ export const  list = async (req, res, next) => {
     },
 
     {
-     $sample: { size: 30 }
+     $sample: { size: 20 }
     }
   
   ])
